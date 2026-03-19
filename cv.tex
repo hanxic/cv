@@ -1,0 +1,806 @@
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: t
+%%% End:
+\documentclass[9pt]{extarticle}
+\usepackage[letterpaper,top=0.5in,bottom=0.5in,left=0.8in,right=0.8in,includeheadfoot]{geometry}
+\usepackage{times}
+% Paragraph spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt plus 1pt}
+
+\usepackage{mathptmx}
+
+% Compact sections
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{*2}{*1}
+\titlespacing*{\subsection}{0pt}{*1.5}{*0.5}
+
+% Libertine
+\usepackage{libertine}
+% Times
+% \usepackage{times}              % main text
+% \usepackage{mathptmx}           % math in Times
+
+
+
+\usepackage{amssymb,amsmath, bbm}
+\usepackage{fancyhdr}
+\usepackage{tabu}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multirow,array}
+\usepackage{sgame}
+% \usepackage[linkcolor=blue, urlcolor=blue, colorlinks=true]{hyperref}
+\usepackage[colorlinks=true, linkcolor=RoyalBlue, urlcolor=RoyalBlue, citecolor=MediumBlue]{hyperref}
+
+
+\newif\iflinks
+\linkstrue
+\newcommand{\opthref}[2]{%
+  \iflinks
+    \href{#1}{#2}%
+  \else
+    #2%
+  \fi
+}
+
+% \newcommand{\N}{\mathbb{N}}
+% \newcommand{\Z}{\mathbb{Z}}
+% \newcommand{\E}{\mathbb{E}}
+% \newcommand{\R}{\mathbb{R}}
+% \newcommand{\Ind}{\mathbbm{1}}
+% \newcommand{\Var}{\text{Var}}
+% \newcommand*{\Perm}[2]{{}^{#1}\!P_{#2}}%
+% \newcommand*{\Comb}[2]{{}^{#1}C_{#2}}%
+% \newcommand{\Sign}{\text{sign}}
+
+% \newcommand{\multichoose}[2]{\left(\!\genfrac{(}{)}{0pt}{}{#1}{#2}\!\right)}
+% \renewcommand{\baselinestretch}{1.3}
+% \newcommand{\HomeworkNo}{1}
+% \pagestyle{fancy}
+% \fancyhead{}
+% \fancyfoot[L]{\MyName{}}
+% \fancyfoot[R]{Problem Set \HomeworkNo{}}
+% \renewcommand{\headrulewidth}{0pt}
+% \renewcommand{\frac}[2]{\dfrac{#1}{#2}}
+% \setlength{\headheight}{0pt}
+
+% \fancypagestyle{firstpage}{
+%   \fancyhead{}
+%   \fancyfoot{}
+% }
+
+% %% Please enter your name and Recitation directly below
+
+% \newcommand{\MyName}{Hanxi Chen}
+% \newcommand{\CollaboratorNames}{}
+
+
+% %% Do not modify the name below here
+% \newcommand{\MyNameCheck}[1]
+% {\ifnum\pdfstrcmp{#1}{GENERIC NAME THAT NEEDS CHANGING}=0
+%    \LARGE\textcolor{red}{#1}
+% \else
+%    #1
+% \fi}
+% \graphicspath{ {./png/} }
+% \newcommand{\PrintFirstHeader}{
+%   Subject \vspace{5pt} \hfill {\Large\MyNameCheck{\MyName}}
+%   \\
+%   {\LARGE{\textbf{Title}}}
+
+% %Collaborators: \CollaboratorNames
+
+%   \rule{\textwidth}{0.4pt}
+% }
+
+\newcommand{\name}{Hanxi "Gary" Chen}
+\newcommand{\contact}{(201) 406-1327}
+\newcommand{\email}{\opthref{mailto:hanxic@cs.cornell.edu}{hanxic@cs.cornell.edu}}
+\newcommand{\website}{\opthref{https://www.hanxic.com}{www.hanxic.com}}
+\newcommand{\linkedin}{\opthref{https://www.linkedin.com/in/hanxic}{https://www.linkedin.com/in/hanxic}}
+\newcommand{\Header}{
+  {\centering
+    {\Huge \textbf{\name}}\\
+    {\large%
+      \contact%
+      \;\textbar{}\;%
+      \email%
+      \;\textbar{}\;%
+      \website%
+    }
+  \par}
+}
+\newcommand{\SectionHeader}[2]{%
+  \Emptyline
+  {\centering
+    \textbf{\MakeUppercase{#1}}\\
+    \vspace{-0.5em}
+    \rule{\textwidth}{1.7pt}
+    \par}
+  #2
+}
+% \newcommand{\School}[2]{\textbf{#1}, \textbf{#2}}
+\newcommand{\School}[3][]{%
+  \textbf{#2}%
+  \if\relax\detokenize{#1}\relax
+    %
+  \else
+    , \textit{#1}%
+  \fi%
+  \hfill #3
+}
+\newcommand{\EducationAnnotation}[1]{#1}
+\usepackage{xparse}
+
+% #1 = university, #2 = school (optional), #3 = years
+% \NewDocumentCommand{\Degree}{m O{} m}{%
+%   \textbf{#1}%
+%   \IfNoValueF{#2}{, #2}%
+%   \hfill #3%
+% }
+
+
+\newcommand{\Degree}[2]{
+  #1\hfill#2
+}
+
+\newcommand{\Emptyline}{\vspace{1em}}
+\newcommand{\Minusline}{\vspace{-1em}}
+\newcommand{\GPA}[3]{\textbf{#1 GPA: #2 / #3}}
+\newcommand{\Advisor}[1]{Advisor: #1}
+\newcommand{\Education}{
+  \SectionHeader{Education}{
+    % \School{Cornell University}{Ann S. Bowers College of Computing and
+    %   Information Science}\\
+    \School
+    [Ann S. Bowers College of Computing and Information Science]
+    {Cornell University}
+    {Ithaca, NY}\\
+    \Degree
+    {\textbf{Ph.D. in Computer Science}, Programming Languages}
+    {2025-}\\
+    \Advisor{%
+      \opthref{https://alexandrasilva.org/}{Prof. Alexandra Silva},
+      \opthref{https://www.cs.cornell.edu/andru/}{Prof. Andrew Myers}
+    }
+
+    \Emptyline
+    
+    % \School{University of Pennsylvania}{School of Engineering and Applied
+    %   Science \& The Wharton School}\\
+    \School
+    [School of Engineering and Applied Science \& The Wharton School]
+    {University of Pennsylvania}
+    {Philadelphia, PA}\\
+    \EducationAnnotation{Concurrent Master's Degree \& Uncoordinated Dual
+      Bachelor's Degree in Engineering and Business}\\
+    \Degree{\textbf{M.S.E. in Computer and Information Science}}{2023-2025}\\
+    \Degree
+    {\textbf{B.S. in Economics}, Concentration in Business Analytics}
+    {2021-2025}\\
+    \Degree
+    {\textbf{B.S.E. in Computer Science}, Concentration in Software Foundations,
+      Minor in Mathematics}
+    {2020-2025}\\
+    \GPA{Cumulative}{3.97}{4.00},
+    \GPA{Master's}{3.97}{4.00},
+    \emph{Summa Cum Laude}
+    \\
+    \Advisor{\opthref{https://www.cis.upenn.edu/~stevez/}{Prof. Steve
+        Zdancewic}, \opthref{https://www.cis.upenn.edu/~sanjeev/}{Prof. Sanjeev
+        Khanna}~(Wharton Research Scholars)}
+
+    % \Emptyline
+    % \School{Tabor Academy}{Marion, MA}\\
+    % \emph{Cum Laude}\\
+    % \Advisor{Steve Downes}
+  }
+}
+
+\usepackage[backend=biber,maxnames=99,style=authoryear,defernumbers=true]{biblatex}
+\addbibresource{refs.bib}
+\newcommand{\Papers}[2]{
+  {\centering
+    \textbf{#1}
+  \par}
+
+#2
+}
+\newcommand{\mygiven}{Hanxi}
+\newcommand{\myfamily}{Chen}
+\DeclareNameFormat{default}{%
+  \nameparts{#1}%
+  \edef\familyname{\unexpanded\expandafter{\namepartfamily}}%
+  \edef\fullname{\namepartgiven\space\namepartfamily}%
+  \fullname%
+  % Handle "and others"
+  \ifthenelse{\value{listcount}<\value{liststop}}{\addcomma\space}{}%
+  \usebibmacro{name:andothers}%
+}
+\DeclareNameAlias{author}{default}
+
+\DeclareBibliographyDriver{article}{%
+  \printnames{author}\adddot\space
+  \printfield{title}\adddot\space
+  \printfield{journaltitle}\addcomma\space
+  \printfield{year}\adddot
+}
+\DeclareBibliographyDriver{inproceedings}{%
+  \printnames{author}\adddot\space
+  \printfield{title}\adddot\space
+  \printfield{booktitle}\addcomma\space
+  \printfield{year}\adddot
+}
+\DeclareBibliographyDriver{thesis}{%
+  \printnames{author}\adddot\space
+  \printfield{title}\adddot\space
+  \printfield{type}\addcomma\space
+  \printfield{year}\adddot\space
+  \printfield{note}\adddot
+}
+\DeclareBibliographyDriver{inprogress}{%
+  \printnames{author}\adddot\space
+  \printfield{title}\adddot
+}
+
+\newcommand{\PublicationHeader}[2]{
+  {\centering
+    \textbf{#1}
+  \par}
+  \vspace{-0.7em}
+  #2
+}
+\newcommand{\Publications}{
+  \SectionHeader{Publication}{
+    \PublicationHeader{Published Papers}{
+      \printbibliography[keyword={published},heading=none]
+    }
+    
+    \Minusline
+    \PublicationHeader{Unpublish Manuscripts}{
+      \printbibliography[keyword={unpublished},heading=none]
+    }
+
+    \Minusline
+    \PublicationHeader{In Progress}{
+      \printbibliography[keyword={inprogress},heading=none]
+    }
+    \Minusline
+  }
+}
+
+\usepackage{datatool}
+\DTLloaddb{courses}{coursework.csv}
+\newcommand{\QueryCoursework}[3]{%
+  % #1 = database name
+  % #2 = string format (e.g. "\Name\ (\Number)")
+  % #3 = condition (e.g. "\AND{\equal{\Level}{Graduate}}{\equal{\Field}{PL/FM}}")
+  \def\courselist{}%
+  \DTLforeach*{courses}{%
+    #1
+  }{%
+    \ifthenelse{#3}{%
+      \ifx\courselist\empty
+        \edef\courselist{#2}%
+      \else
+        \edef\courselist{\courselist; #2}%
+      \fi
+    }{}%
+  }%
+  \courselist.%
+}
+\newcommand{\Courses}[2]{
+  \textbf{#1}: #2
+}
+\newcommand{\Coursework}{
+  \begin{minipage}{\textwidth}
+  \SectionHeader{Relevant Coursework}{
+    \Courses{Computer Science (Graduate)}{\QueryCoursework{\name=Short,
+        \num=Number, \tag=Tag}{\name\ (\num)}{\equal{\tag}{CSG}}}
+  \end{minipage}
+    
+    \Emptyline
+    \begin{minipage}{\textwidth}
+    \Courses{Computer Science (Undergraduate)}{\QueryCoursework{\name=Short,
+        \num=Number, \lev=Level, \tag=Tag}{\name\ (\num)}{\equal{\tag}{CSUG}}}
+    \end{minipage}
+    
+    \begin{minipage}{\textwidth}
+    \Emptyline
+    \Courses{Business}{\QueryCoursework{\name=Short,
+        \num=Number, \lev=Level, \tag=Tag}{\name}{\equal{\tag}{BSUG}}}
+    \end{minipage}
+  }
+}
+
+% #1 - Title, #2 = place, #3 = superivisor, #4 = time, #5 = location, #6 = description 
+\newcommand{\ResearchEntry}[6]{
+  \begin{minipage}{\textwidth}
+  \textbf{#1}, \emph{#2}, supervised by #3 \hfill #4
+
+  #5
+
+  \begin{itemize}[noitemsep, topsep=0pt, leftmargin=*, labelsep=1em]
+    #6
+  \end{itemize}
+  \end{minipage}
+}
+\newcommand{\InternEntry}[6]{
+  \textbf{#1}, \emph{#2}#3 \hfill #4
+
+  #5
+
+  \begin{itemize}[noitemsep, topsep=0pt, leftmargin=*, labelsep=1em]
+    #6
+  \end{itemize}
+}
+\usepackage{enumitem}
+\newcommand{\Research}{
+  \SectionHeader{Relevant Research Experience}{
+    \vspace{0.4em}
+    \ResearchEntry
+    {Research Assistant}
+    {Cornell PL Group}
+    {Prof. Alexandra Silva and Prof. Andrew Myers}
+    {Sep 2025 --}
+    {\textbf{Cornell University}, Computer Science}
+    {
+      \item Conducting research on probabilistic concurrent outcome logic and
+      probabilistic nondeterministic outcome logic under an
+      oblivious scheduler, exploring applications in randomized distributed
+      protocols, information flow systems, and machine learning optimization.
+      \item Developing a \textbf{Lean} mechanization library for the logics, including a monadic semantics for probabilistic nondeterministic
+      programs, a probabilistic assertion language, semantic and syntactic
+      outcome triples, and new probability space constructions
+      and automation using Mathlib and metaprogramming.
+    }
+
+    \Emptyline
+    \ResearchEntry
+    {Research Assistant}
+    {PLClub}
+    {Prof. Steve Zdancewic}
+    {Jun 2021 -- Aug 2025}
+    {\textbf{University of Pennsylvania}, Computer and Information Science}
+    {
+      \item Contributed to \textbf{the Verified LLVM (Vellvm) Project}, formalizing LLVM
+      IR semantics in \textbf{Rocq}. Formalized nontrivial lemmas such as
+      serialization. Participated in the development of a low-level memory model
+      in Rocq to facilitate pointer-integer casting.
+      \item Developed a Rocq-based LLVM differential testing framework, as part
+      of the Vellvm project, using \textbf{QuickChick}, capable of generating UB-free
+      LLVM programs with nontrivial features like pointer
+      manipulations. Reported novel bugs to the LLVM development team.
+      \item Developed a program tracer using \textbf{OCaml} and Rocq for generating the
+      dynamic trace via Vellvm interpreter. The tracer can generate annotated
+      program trace, as well as well-formed LLVM IR program, for efficiently
+      detecting bugs according to Vellvm’s semantics.
+      \item Developed a permutation library and prove the equivalence of seven
+      variations of list permutations based on type class. Building a complete
+      solver using MetaCoq for solving associativity-commutativity-unification
+      on lists.
+      \item Formalized the multiplicative, exponential first-order classical linear logic
+      in Rocq with properties like cut elimination as a potential use case for
+      the permutation library and a related formalization of opportunistically
+      parallel, linear-resource programming language with asynchronous queries.
+      \item Contributed to a newer version of
+      \opthref{https://www.cs.uoregon.edu/research/summerschool/summer24/lectures/Zdancewic_Slides/OPLSS.html}{Software
+        Foundations}, appeared on the Oregon Programming Language Summer School
+      (OPLSS) at Boston University 2024, as part of the DeepSpec project
+    }
+
+    \Emptyline
+    \ResearchEntry
+    {Research Assisstant}
+    {Wharton Research Scholars}
+    {Prof. Sanjeev Khanna}
+    {Jan 2023 -- Dec 2024}
+    {\textbf{University of Pennsylvania}, The Wharton School}
+    {\item Researched and Proved the existence of pseudo-polynomial solution for precedence
+      constraints knapsack problems with two different graph classes: 1) union
+      of three paths, and 2) one-directional bipartite poset with consecutive children.
+      \item Gave a talk in Wharton Research Scholars seminar. Submitted a 48 pages undergraduate technical
+      report to Wharton Research Scholars Program in December 2024. Approved
+      with Grade A.
+    }
+
+    \Emptyline
+    \ResearchEntry
+    {Research Assistant}
+    {Penn Computational Intelligence Lab}
+    {Prof. Jing Li}
+    {Feb 2021 -- Sep 2021}
+    {\textbf{University of Pennsylvania}, Electrical and Systems Engineering}
+    {
+      \item Co-designed and developed a novel simulator prototype, written in C++,
+      that models the functionality of Intel’s Optane Memory.
+      \item Researched C\# solution in modifying PDFSplit, a PowerPoint Add-ins
+      in Linux, to Microsoft.
+    }
+  }
+}
+
+% #1 - Title, #2 = place, #3 = superivisor, #4 = time, #5 = location, #6 = description 
+\newcommand{\TeachingEntry}[6]{
+  \begin{minipage}{\textwidth}
+  \textbf{#1}, \emph{#2}, supervised by #3
+  
+  #4. #5
+
+  #6
+  \end{minipage}
+}
+
+\newcommand{\TeachingEntryNS}[5]{
+  \textbf{#1}, \emph{#2}
+  
+  #3. #4
+
+  #5
+}
+
+\usepackage{xfrac}
+\newcommand{\Teaching}{
+  \SectionHeader{Teaching Experience}{
+    \vspace{0.4em}
+    \TeachingEntry
+    {Graduate Teaching Assistant}
+    {Formal Verification (CS \sfrac{4}{5}160)}
+    {Prof. Michael Clarkson}
+    {Cornell University}
+    {26Sp}
+    {
+      An undergraduate/graduate course on formal verification and mechanization
+      in Rocq. Topics include logic, programming language semantics, and
+      verification of algorithms and data structures.
+    }
+    \Emptyline
+    
+    \TeachingEntry
+    {Graduate Teaching Assistant}
+    {Programming Languages and Logics (CS \sfrac{4}{5}110)}
+    {Prof. Nate Foster}
+    {Cornell University}
+    {25Fa}
+    {
+      An undergraduate/graduate course on the theory, design, and implementation
+      of programming languages. Topics include operational semantics,
+      denotational semantics, axiomatic semantics, program logics, lambda
+      calculus, dependent type systems, type safety, and logical relations.
+    }
+
+    \Emptyline
+    \TeachingEntry
+    {Teaching Assistant}
+    {Compiler (CIS \sfrac{4}{5}521)}
+    {Prof. Steve Zdancewic}
+    {University of Pennsylvania}
+    {25Sp}
+    {An undergraduate/graduate course on compilers in OCaml. Topics include lexical analysis,
+      grammars, parsing, intermediate representations, syntax-directed
+      translation, code generation, type checking, dataflow and control-flow
+      analyses, and optimizations.
+    }
+
+    \Emptyline
+    \TeachingEntry
+    {Teaching Assistant}
+    {Advanced Programming (CIS 5520)}
+    {Prof. Stephanie Weirich}
+    {University of Pennsylvania}
+    {24Fa}
+    {A graduate course on Haskell and programming paradigms. Topics include
+      functional programming, type class, functor, applicative, monad, monad
+      transformers, dependent type, refinement type. Taught 4 lectures. Mentored
+      4 project groups.
+    }
+
+    \Emptyline
+    \TeachingEntry
+    {Head Teaching Assistant}
+    {Analysis of Algorithms (CIS 5020 / CIT 5960 / CIS 3200)}
+    {Prof. Sanjeev Khanna}
+    {University of Pennsylvania}
+    {22Su, 22Fa, 23Sp, 23Su, 23Fa, 24Su}
+    {An undergraduated/graduate course on the paradigms for design and analysis of
+      algorithms. Topics include dynamic programming, graph algorithms, flow and
+      combinatorial optimization algorithms, linear programming, randomization,
+      intractability, and approximation algorithms.
+    }
+
+    \Emptyline
+    \TeachingEntry
+    {Head Teaching Assistant}
+    {Theory of Networks (NETS 3120)}
+    {Prof. Victor Preciado}
+    {University of Pennsylvania}
+    {24Sp}
+    {An undergraduate course on network and data science. Topics include graph
+      theory, social network analysis, graph machine learning, knowledge graphs,
+      and graph generation.
+    }
+
+    \Emptyline
+    \TeachingEntry
+    {Teaching Assistant}
+    {Software Foundations (CIS 5000)}
+    {Prof. Benjamin Pierce}
+    {University of Pennsylvania}
+    {23Fa}
+    {A graduate course on basic concepts and techniques of programming
+      languages. Topics include Rocq Proof Assistant, constructive logic, Hoare
+      Logic, lambda calculus, type system, type safety, and mutable
+      reference. Taught 1 lecture about maps in mechanization.
+    }
+  }
+
+  \Emptyline
+  \TeachingEntryNS
+  {STEM Tutor}
+  {The Weingarten Center}
+  {University of Pennsylvania}
+  {21Sp, 21Su, 21Fa, 22Sp, 22Su}
+  {
+    Taught Programming Languages and Techniques I (CIS 1200), Programming Languages and
+    Techniques II (CIS 1210), Mathematical
+    Foundations of Computer Science (CIS 1600), Introduction to Algorithms (CIS 3200), Calculus II
+    (MATH 1410), Calculus III (MATH 2400).
+  }
+}
+
+\DTLloaddb{honors}{honors.csv}
+\setlength{\columnsep}{20pt}
+\usepackage{multicol}
+% Define new command to print honors in two columns, left-to-right
+\newcommand{\printhonors}{%
+  \begin{multicols}{2}
+    \setlength{\parindent}{0pt} % remove indentation
+
+    \newcount\i
+    \i=0
+    \newcommand{\leftentry}{} % temporary storage for left column
+
+    \DTLforeach{honors}{\Name=Name,\Time=Time}{%
+      \advance\i by 1
+      \ifodd\i
+        \renewcommand{\leftentry}{\Name \hfill \Time}%
+      \else
+        \leftentry \par
+        \Name \hfill \Time \par
+      \fi
+    }
+
+    % If odd number of entries, print last left entry
+    \ifodd\i
+      \leftentry \par
+    \fi
+
+  \end{multicols}%
+}
+\newcommand{\Honors}{
+  \SectionHeader
+  {Honors \& Awards}
+  {
+    % \begin{multicols}{2}
+    %   \DTLforeach
+    %   {honors}
+    %   {\name=Name, \time=Time}
+    %   {
+    %     \name\hfill\time\par
+    %   }
+    %   \end{multicols}
+    \begin{multicols}{2}
+      CIS Faculty Appreciation Award \hfill 2024\par
+      MCIT TA Award \hfill 2024\par
+      CIS Senior Thesis \hfill 2024\par
+      Wharton Research Scholars \hfill 2024\par
+      Eta Kappa Nu \hfill 2022, 2023, 2024, 2025\par
+      Tau Beta Pi \hfill 2023, 2024, 2025\par
+      Beta Gamma Sigma \hfill 2023, 2024, 2025\par
+      Dean's List \hfill 2022, 2023
+    \end{multicols}
+  }
+}
+
+\setlength{\multicolsep}{0pt}
+\newcommand{\Community}{
+  \SectionHeader
+  {Community Involvement}
+  {
+    \begin{multicols}{2}
+      Artifact Evaluation Committee, POPL 2026 \hfill Nov 2025\par
+      Student Volunteer, POPL 2025 \hfill Jan 2025\par
+      Student Volunteer, SPLASH 2024 \hfill Oct 2024\par
+      Student Volunteer, OPLSS 2024 \hfill Jun 2024\par
+    \end{multicols}
+    % Artifact Evaluation Committee, POPL 2026 \hfill Jan 2026\par
+    % Student Volunteer, POPL 2025 \hfill Jan 2025\par
+    % Student Volunteer, SPLASH 2024 \hfill Oct 2024\par
+    % Student Volunteer, OPLSS 2024 \hfill Jun 2024\par
+  }
+}
+
+\newcommand{\OtherExperience}{
+  \SectionHeader
+  {Other Experience}
+  {
+    \ResearchEntry
+    {Administrator \& Lecturer}
+    {Gateways Summer Program}
+    {Steve Downes}
+    {Feb 2025 -- July 2025}
+    {\textbf{Tabor Academy}}
+    {
+      \item Co-organized a summer program hosting 65 students from Shenzhen
+      Nanshan Foreign Language School across two eight-day sessions, providing
+      exposure to U.S. boarding high school life STEM courses, including marine science,
+      computer science, and global economies.
+      \item Taught seminars on business negotiation using interactive group
+      activities, covering concepts such as fixed-pie perception, deal breakers,
+      bargaining zones, and practical negotiation strategies.
+    }
+    
+    \Emptyline
+    \ResearchEntry
+    {Research Assistant}
+    {The Knowledge Puzzle Project}
+    {Prof. Andrew Carton}
+    {Feb 2021 -- Sep 2021}
+    {\textbf{University of Pennsylvania}, The Wharton School}
+    {\item Conducted research on automating knowledge database construction
+      through PDF data extraction.
+    }
+  }
+
+  \Emptyline
+  \InternEntry
+  {Research Intern (Volunteer)}
+  {Cybersecurity \& Legislation}
+  { }
+  {Jun 2019 -- Aug 2019}
+  {\textbf{Massachusetts State House}, House Committee on Technology and
+    Intergovernmental Affair}
+  {
+    \item Researched and submitted a report for the Committee hearing regarding
+    telehealth security, analyzing telehealth cybersecurity strategies at the
+    federal and state levels, and suggesting potential improvement for legislation.
+    \item Researched and wrote proposals regarding solutions to the cybersecurity
+    workforce shortage in Massachusetts.
+  }
+}
+
+\newcommand{\ProjectEntry}[6]{
+  \begin{minipage}{\textwidth}
+  \textbf{#1} -- \emph{#2}\hfill #4
+
+  \textbf{Keyword:} #3
+
+  #5
+
+  \begin{itemize}[noitemsep, topsep=0pt, leftmargin=*, labelsep=1em]
+    #6
+  \end{itemize}
+  \end{minipage}
+}
+
+\newcommand{\Technicals}{
+  \SectionHeader
+  {Technicals}
+  {
+    \vspace{0.4em}
+    \ProjectEntry
+    {RISC-V Pipelined Processor with cache}
+    {SystemVerilog, Python}
+    {RTL design, Formal Verification}
+    {Feb 2025 -- May 2025}
+    {\textbf{University of Pennsylvania}, \emph{CIS 5710 Computer Organization and Design}, supervised by Prof. Joe Devietti}
+    {
+      \item Independently developed a fully functioning RISC-V pipelined processor project individually,
+      including AXI-Lite–style caching, multi-cycle execution units, and basic
+      branch prediction (this project usually takes two people).
+      \item Verified the processor using extensive custom testbenches, optimized
+      the design for low LUT usage and timing performance, and synthesized it
+      onto an FPGA to run real programs (e.g., a Candy-Crush–style game).
+    }
+
+    \Emptyline
+    \ProjectEntry
+    {OAT-Compiler: From C-like Lang to Assembly}
+    {OCaml, C, LLVM, X86, Clang, Dune}
+    {Code Generation, Static Analysis, Optimization}
+    {Feb 2024 -- May 2024}
+    {\textbf{University of Pennsylvania}, \emph{CIS 7000 Compilers and
+        Interpreters}, supervised by Prof. Steve Zdancewic}
+    {
+      \item Independently developed a workable full-stack compiler with linter,
+      parser, frontend and backend capable of compiling Oat, a C like language
+      with pointer manipulation and complex data structure, down to LLVM IR to
+      X86 (this project usually takes two people)
+      \item Validated with thousands of
+      student test cases, the compiler contains type system, analysis and optimizations like
+      mem2reg and dead-code elimination.
+    }
+
+    \Emptyline
+    \ProjectEntry
+    {SQL-Interp: Haskell Library for SQL Interpretation and Parsing}
+    {Haskell, MySQL, Cabal}
+    {Functional Abstraction, Type Systems, Monadic Effects}
+    {Sep 2023 -- Dec 2023}
+    {\textbf{University of Pennsylvania}, \emph{CIS 5520 Advanced Programming},
+      supervised by Prof. Stephanie Weirich
+    }
+    {
+      \item Led a team in developing a model for MySQL syntax as well as a
+      tested Haskell library for parsing, interpreting, optimizing, and
+      pretty-printing SQL scripts, which used GADTs, monad transformers,
+      applicative parsers, and property-based testing.
+      \item Formalized abstract datatypes covering most of SQL
+      features. Developed an interface for locally executing
+      queries.
+    }
+
+    \Emptyline
+    \ProjectEntry
+    {PennOS: Unix-like Operating System}
+    {C, Valgrind}
+    {Concurrency, Process Management, File Systems}
+    {Jan 2023 -- May 2023}
+    {\textbf{University of Pennsylvania}, \emph{CIS 5480 Operating Systems},
+      supervised by Prof. Boon Thau Loo}
+    {
+      \item Led a team in designing a fault-tolerant, multi-thread operating
+      system (kernel + file system) with no memory-leak.
+      \item Co-developed kernel (Threads, Signals, foreground/background,
+      scheduler, API, user-level function, etc.) and integrated file system.
+    }
+  }
+}
+
+\begin{document}
+% \thispagestyle{firstpage}
+% \PrintFirstHeader{}
+\Header{}
+\nocite{*}
+
+\Education{}
+
+\Publications{}
+
+\Research
+
+\Technicals
+
+\Honors
+
+\Teaching
+
+\Coursework{}
+
+\begin{minipage}{\textwidth}
+\Community
+\end{minipage}
+
+\OtherExperience
+%
+%
+%
+%% ONLY MODIFY BELOW HERE (Besides entering your name and recitation
+%
+%
+%
+%
+%
+%
+%% ONLY MODIFY ABOVE HERE
+\end{document}\\\\\\
+
+ 
+
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: t
+%%% End:

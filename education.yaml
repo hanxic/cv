@@ -1,0 +1,34 @@
+--- # Education
+- school: Cornell University
+  note: Ann S. Bowers College of Computing and Information Science
+  years: 2025-
+  location: Ithaca, NY, USA
+  degrees:
+    - title: Ph.D. in Computer Science
+      
+- school: University of Pennsylvania
+  note: Uncoordinated Dual Bachelor's Degree & Master's Degree between Penn Engineering & The Wharton School
+  years: 2020-2025
+  location: Philadelphia, PA, USA
+  degrees:
+    - title: M.S.E. in Computer and Information Science
+    - title: B.S.E. in Computer Science
+      attributes:
+      - Mathematics Minor
+      - Summa Cum Laude
+    - title: B.S. in Economics
+      attributes:
+      - Business Analytics Concentration
+      - Summa Cum Laude
+  honors:
+    - Wharton Research Scholars
+    - MCIT TA Award
+    - CIS Faculty Appreciation Award
+    - Eta Kappa Nu Honors Society
+    - Tau Beta Pi Honors Society
+    - Beta Gamma Sigma Honors Society
+  gpa: 3.97/4.00
+  courses:
+    - CIS 6700
+...
+
